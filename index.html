@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Najam AI Studio Pro — Premium AI Chat, Image & Code Studio</title>
+<meta name="description" content="Najam AI Studio Pro: a premium AI workspace with real AI chat, image studio with reference images, code assistant, file chat and quick tools." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>" />
+<style>
+:root{
+  --bg:#07090d; --bg2:#0b0f16; --panel:#0e131c; --panel2:#131a26; --line:#1d2634;
+  --txt:#e8edf6; --muted:#8b98ad; --acc:#4ade9c; --acc2:#37b6ff; --danger:#ff6b6b;
+  --grad:linear-gradient(135deg,#4ade9c,#37b6ff);
+  --shadow:0 20px 50px -20px rgba(0,0,0,.8);
+  --radius:16px; --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+html[data-theme="light"]{
+  --bg:#f6f8fb; --bg2:#eef2f7; --panel:#ffffff; --panel2:#f2f5fa; --line:#dfe6ef;
+  --txt:#0d1420; --muted:#5c6b80; --shadow:0 18px 40px -24px rgba(15,30,60,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--txt);font-family:var(--font);font-size:15px;line-height:1.55;
+  background-image:radial-gradient(900px 500px at 15% -10%,rgba(74,222,156,.10),transparent 60%),radial-gradient(800px 500px at 90% 0%,rgba(55,182,255,.10),transparent 55%);}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
+.hidden{display:none !important}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+.logo{width:34px;height:34px;border-radius:11px;background:var(--grad);display:grid;place-items:center;color:#04120c;font-weight:900;flex:none;box-shadow:0 8px 24px -8px rgba(74,222,156,.7)}
+.brand small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-weight:600;font-size:14px;transition:.18s;min-height:44px}
+.btn:hover{border-color:var(--acc);transform:translateY(-1px)}
+.btn.primary{background:var(--grad);color:#04120c;border:0}
+.btn.ghost{background:transparent}
+.btn.sm{padding:7px 11px;min-height:36px;font-size:13px;border-radius:10px}
+.btn.danger{color:var(--danger);border-color:rgba(255,107,107,.35)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:12.5px;color:var(--muted);font-weight:600}
+.inp{width:100%;padding:13px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);outline:none;transition:.18s}
+.inp:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(74,222,156,.14)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.muted{color:var(--muted)}
+.pill{font-size:11px;padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.fadein{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* AUTH */
+#auth{min-height:100dvh;display:grid;place-items:center;padding:22px}
+#auth .wrap{width:100%;max-width:420px}
+#auth .hero{text-align:center;margin-bottom:22px}
+#auth .hero h1{font-size:26px;margin:14px 0 6px;letter-spacing:-.5px}
+#auth .glass{background:color-mix(in oklab,var(--panel) 88%,transparent);backdrop-filter:blur(14px)}
+.tabs{display:flex;gap:6px;background:var(--panel2);padding:5px;border-radius:12px;margin-bottom:18px}
+.tabs button{flex:1;padding:9px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.tabs button.on{background:var(--panel);color:var(--txt);box-shadow:var(--shadow)}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:14px}
+.badge-demo{display:inline-block;background:rgba(255,193,7,.12);color:#ffc107;border:1px solid rgba(255,193,7,.3);padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.08em}
+
+/* APP */
+#app{display:flex;min-height:100dvh}
+#sidebar{width:270px;flex:none;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;height:100dvh;position:sticky;top:0}
+.sb-top{padding:14px;border-bottom:1px solid var(--line)}
+.sb-scroll{flex:1;overflow-y:auto;padding:12px}
+.nav{display:flex;flex-direction:column;gap:2px;margin-bottom:14px}
+.nav button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;color:var(--muted);font-size:14px;font-weight:500;text-align:left;width:100%}
+.nav button:hover{background:var(--panel2);color:var(--txt)}
+.nav button.on{background:var(--panel2);color:var(--txt);box-shadow:inset 3px 0 0 var(--acc)}
+.sec-title{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:14px 6px 8px;font-weight:700}
+.chat-item{display:flex;align-items:center;gap:6px;padding:9px 10px;border-radius:10px;font-size:13.5px;color:var(--muted);cursor:pointer}
+.chat-item:hover{background:var(--panel2);color:var(--txt)}
+.chat-item.on{background:var(--panel2);color:var(--txt)}
+.chat-item span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-item .ico{opacity:0;padding:3px}
+.chat-item:hover .ico{opacity:.7}
+.sb-bottom{padding:12px;border-top:1px solid var(--line)}
+.user-row{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:var(--panel2)}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--grad);color:#04120c;display:grid;place-items:center;font-weight:800;flex:none}
+#main{flex:1;min-width:0;display:flex;flex-direction:column;height:100dvh}
+.topbar{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);background:color-mix(in oklab,var(--bg) 85%,transparent);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+.topbar h2{font-size:15.5px;margin:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.view{flex:1;overflow-y:auto;padding:20px;min-width:0}
+#backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40}
+.burger{display:none}
+@media(max-width:900px){
+  #sidebar{position:fixed;left:0;top:0;z-index:50;transform:translateX(-102%);transition:.25s;box-shadow:var(--shadow);width:82vw;max-width:300px}
+  #sidebar.open{transform:none}
+  #backdrop.on{display:block}
+  .burger{display:inline-flex}
+  .view{padding:14px}
+}
+
+/* DASHBOARD */
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.stat b{font-size:24px;display:block;margin-top:4px}
+.hero-card{background:var(--grad);color:#04120c;border:0}
+.hero-card h1{margin:0 0 6px;font-size:23px;letter-spacing:-.4px}
+.hero-card p{margin:0;opacity:.8;font-weight:500}
+.qa{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);transition:.18s;text-align:left;width:100%}
+.qa:hover{transform:translateY(-2px);border-color:var(--acc)}
+.qa b{font-size:14px}.qa small{color:var(--muted)}
+.live-orb{width:132px;height:132px;border-radius:50%;background:var(--grad);color:#04120c;font-size:44px;display:grid;place-items:center;box-shadow:0 18px 50px -18px rgba(74,222,156,.8);transition:.2s}
+.live-orb:hover{transform:scale(1.03)}
+.live-orb.listening{animation:orbpulse 1.4s infinite}
+.live-orb.speaking{background:linear-gradient(135deg,#37b6ff,#8b7bff);animation:orbpulse .9s infinite}
+.live-orb.thinking{opacity:.75;animation:orbpulse 1.8s infinite}
+@keyframes orbpulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,156,.45)}50%{box-shadow:0 0 0 22px rgba(74,222,156,0)}}
+.live-turn{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--panel2);font-size:14px}
+.live-turn b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px}
+.refdrop{border:1px dashed var(--line);border-radius:14px;padding:10px;transition:.18s}
+.refdrop.dragover{border-color:var(--acc);background:color-mix(in oklab,var(--acc) 10%,transparent)}
+.empty{text-align:center;padding:36px 16px;color:var(--muted)}
+.empty .big{font-size:34px;margin-bottom:8px;opacity:.6}
+.skel{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--panel2),var(--line),var(--panel2));background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* CHAT */
+#chatView{display:flex;flex-direction:column;height:100%;min-height:0}
+#msgs{flex:1;overflow-y:auto;padding:20px 16px;scroll-behavior:smooth}
+.msgwrap{max-width:840px;margin:0 auto}
+.msg{display:flex;gap:12px;margin-bottom:22px}
+.msg .who{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;font-size:12px;font-weight:800}
+.msg.u .who{background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.msg.a .who{background:var(--grad);color:#04120c}
+.msg .body{flex:1;min-width:0}
+.msg.u .body{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.msg .acts{display:flex;gap:6px;margin-top:8px;opacity:.55}
+.msg:hover .acts{opacity:1}
+.msg .acts button{font-size:12px;color:var(--muted);padding:4px 8px;border-radius:8px;border:1px solid transparent}
+.msg .acts button:hover{background:var(--panel2);border-color:var(--line);color:var(--txt)}
+.md>*:first-child{margin-top:0}.md>*:last-child{margin-bottom:0}
+.md h1,.md h2,.md h3{letter-spacing:-.3px;margin:18px 0 8px}
+.md h1{font-size:21px}.md h2{font-size:18px}.md h3{font-size:16px}
+.md p{margin:0 0 11px}
+.md ul,.md ol{margin:0 0 11px;padding-left:20px}
+.md li{margin:3px 0}
+.md a{color:var(--acc2)}
+.md blockquote{border-left:3px solid var(--acc);margin:0 0 11px;padding:2px 12px;color:var(--muted)}
+.md code{background:var(--panel2);border:1px solid var(--line);padding:1px 5px;border-radius:6px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.md table{width:100%;border-collapse:collapse;margin:0 0 12px;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid var(--line);padding:8px 10px;text-align:left;font-size:13.5px}
+.md th{background:var(--panel2)}
+.codewrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 13px;background:var(--panel2)}
+.codebar{display:flex;align-items:center;gap:8px;padding:7px 11px;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.codebar .sp{flex:1}
+.codewrap pre{margin:0;padding:13px;overflow-x:auto;font-size:13px;line-height:1.6;font-family:ui-monospace,Menlo,Consolas,monospace;-webkit-overflow-scrolling:touch}
+.tk-k{color:#ff8fd0}.tk-s{color:#9ae6a0}.tk-c{color:#6b7a90;font-style:italic}.tk-n{color:#ffc98b}.tk-f{color:#7cd4ff}
+.composer{border-top:1px solid var(--line);background:var(--panel);padding:12px 16px calc(12px + env(safe-area-inset-bottom));}
+.cbox{max-width:840px;margin:0 auto;border:1px solid var(--line);border-radius:16px;background:var(--panel2);padding:8px}
+.cbox textarea{width:100%;background:none;border:0;outline:none;resize:none;padding:8px 8px 4px;max-height:170px;font-size:15px}
+.crow{display:flex;align-items:center;gap:6px;padding:2px}
+.crow .sp{flex:1}
+.iconbtn{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:var(--muted);border:1px solid transparent;font-size:16px}
+.iconbtn:hover{background:var(--panel);border-color:var(--line);color:var(--txt)}
+.iconbtn.on{color:var(--danger);animation:pulse 1.1s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.send{background:var(--grad);color:#04120c;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:16px}
+.send:disabled{opacity:.4}
+.attach{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:6px}
+.attach img{width:44px;height:44px;border-radius:9px;object-fit:cover}
+.attach .x{margin-left:auto;color:var(--danger);padding:6px 9px;border-radius:9px}
+.typing span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted);margin-right:4px;animation:bounce 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+.errbox{border:1px solid rgba(255,107,107,.4);background:rgba(255,107,107,.08);color:#ffb4b4;padding:11px 13px;border-radius:12px;font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);padding:11px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:200;font-size:14px;animation:fade .2s}
+/* IMAGE */
+.imgprev{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel2);display:grid;place-items:center;min-height:200px}
+.imgprev img{width:100%;height:auto;display:block;max-width:100%}
+.ratios{display:flex;gap:8px;flex-wrap:wrap}
+.ratios button{padding:8px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);font-size:13px}
+.ratios button.on{border-color:var(--acc);color:var(--acc)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.thumbs img{width:100%;border-radius:11px;border:1px solid var(--line);cursor:pointer;aspect-ratio:1;object-fit:cover}
+select.inp{appearance:none}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+</style>
+</head>
+<body>
+
+<!-- ============ AUTH ============ -->
+<section id="auth">
+  <div class="wrap fadein">
+    <div class="hero">
+      <div class="brand" style="justify-content:center"><div class="logo">◆</div>
+        <div style="text-align:left">NAJAM AI STUDIO<small>Pro Workspace</small></div></div>
+      <h1>Your premium AI workspace</h1>
+      <p class="muted" style="margin:0">Chat, images, code and tools — powered by a real AI backend.</p>
+    </div>
+    <div class="card glass">
+      <div class="tabs">
+        <button id="tabSignin" class="on" onclick="authTab('signin')">Sign In</button>
+        <button id="tabSignup" onclick="authTab('signup')">Create Account</button>
+      </div>
+      <form id="formSignin" onsubmit="return doSignIn(event)">
+        <div class="field"><label>Email</label><input class="inp" id="siEmail" type="email" required placeholder="you@example.com" autocomplete="email"></div>
+        <div class="field"><label>Password</label><input class="inp" id="siPass" type="password" required placeholder="••••••••" autocomplete="current-password"></div>
+        <div id="siErr" class="errbox hidden" style="margin-bottom:12px"></div>
+        <button class="btn primary" style="width:100%" type="submit">Sign In</button>
+        <div class="note"><a href="#" onclick="showForgot();return false" style="color:var(--acc2)">Forgot password?</a></div>
+      </form>
+      <form id="formSignup" class="hidden" onsubmit="return doSignUp(event)">
+        <div class="field"><label>Full name</label><input class="inp" id="suName" required placeholder="Najam"></div>
+        <div class="field"><label>Email</label><input class="inp" id="suEmail" type="email" required placeholder="you@example.com"></div>
+        <div class="field"><label>Password</label><input class="inp" id="suPass" type="password" required minlength="6" placeholder="At least 6 characters"></div>
+        <div id="suErr" class="errbox hidden" style="margin-bottom:12px"></div>
+        <button class="btn primary" style="width:100%" type="submit">Create Account</button>
+      </form>
+      <div id="formForgot" class="hidden">
+        <div class="field"><label>Email</label><input class="inp" id="fpEmail" type="email" placeholder="you@example.com"></div>
+        <button class="btn primary" style="width:100%" onclick="doForgot()">Send reset link</button>
+        <div class="note"><a href="#" onclick="authTab('signin');return false" style="color:var(--acc2)">Back to sign in</a></div>
+        <div id="fpMsg" class="note"></div>
+      </div>
+      <div class="note" style="margin-top:16px">
+        <span class="badge-demo">DEMO AUTH</span><br><br>
+        Local demo mode: accounts live in this browser only and passwords are stored as SHA-256 hashes — never in plain text.
+        Connect <code>AUTH_BASE_URL</code> in the config block for production authentication.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hidden">
+  <div id="backdrop" onclick="toggleSidebar(false)"></div>
+  <aside id="sidebar">
+    <div class="sb-top">
+      <div class="brand"><div class="logo">◆</div><div>NAJAM AI<small>Studio Pro</small></div></div>
+      <button class="btn primary" style="width:100%;margin-top:12px" onclick="newChat()">＋ New Chat</button>
+    </div>
+    <div class="sb-scroll">
+      <input class="inp" id="chatSearch" placeholder="Search chats…" oninput="renderChatList()" style="margin-bottom:12px">
+      <div class="nav" id="nav">
+        <button data-v="dashboard" onclick="go('dashboard')">🏠 Dashboard</button>
+        <button data-v="chat" onclick="go('chat')">💬 AI Chat</button>
+        <button data-v="image" onclick="go('image')">🎨 Image Studio</button>
+        <button data-v="voice" onclick="go('voice')">🎙 Live Voice</button>
+        <button data-v="code" onclick="go('code')">⌨️ Code Assistant</button>
+        <button data-v="files" onclick="go('files')">📎 File Chat</button>
+        <button data-v="tools" onclick="go('tools')">🧰 Quick Tools</button>
+        <button data-v="settings" onclick="go('settings')">⚙️ Settings</button>
+      </div>
+      <div class="sec-title">Recent Chats</div>
+      <div id="chatList"></div>
+    </div>
+    <div class="sb-bottom">
+      <button class="btn" style="width:100%;margin-bottom:8px" onclick="downloadSite()">⬇ Download Website</button>
+      <div class="user-row">
+        <div class="avatar" id="avatar">N</div>
+        <div style="flex:1;min-width:0">
+          <div id="uName" style="font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
+          <div id="uMail" class="muted" style="font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
+        </div>
+        <button class="iconbtn" title="Logout" onclick="logout()">⏻</button>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="topbar">
+      <button class="iconbtn burger" onclick="toggleSidebar(true)">☰</button>
+      <h2 id="title">Dashboard</h2>
+      <span class="pill" id="langPill">EN</span>
+      <button class="iconbtn" title="Toggle theme" onclick="cycleTheme()">◐</button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section id="v-dashboard" class="view">
+      <div class="grid g2" style="margin-bottom:14px">
+        <div class="card hero-card">
+          <h1 id="welcome">Welcome back</h1>
+          <p>Najam AI Studio Pro — real AI chat, image generation with reference photos, and a full code assistant.</p>
+        </div>
+        <div class="card">
+          <div class="sec-title" style="margin-top:0">AI Usage (this browser)</div>
+          <div class="grid g4">
+            <div class="stat"><span class="muted" style="font-size:12px">Messages</span><b id="stMsgs">0</b></div>
+            <div class="stat"><span class="muted" style="font-size:12px">Chats</span><b id="stChats">0</b></div>
+            <div class="stat"><span class="muted" style="font-size:12px">Images</span><b id="stImgs">0</b></div>
+          </div>
+          <div class="muted" style="font-size:12px;margin-top:10px">Backend: <span id="beState">checking…</span></div>
+        </div>
+      </div>
+      <div class="sec-title">Quick Actions</div>
+      <div class="grid g4" style="margin-bottom:18px">
+        <button class="qa" onclick="newChat()"><b>💬 New Chat</b><small>Ask anything, any language</small></button>
+        <button class="qa" onclick="go('image')"><b>🎨 Generate Image</b><small>Prompt + reference photo</small></button>
+        <button class="qa" onclick="go('code')"><b>⌨️ Write Code</b><small>HTML, JS, Python & more</small></button>
+        <button class="qa" onclick="go('tools')"><b>🧰 Quick Tools</b><small>YouTube, email, translate</small></button>
+      </div>
+      <div class="grid g2">
+        <div class="card"><div class="sec-title" style="margin-top:0">Recent Chats</div><div id="dashChats"></div></div>
+        <div class="card"><div class="sec-title" style="margin-top:0">Recent Images</div><div id="dashImgs"></div></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <div class="sec-title" style="margin-top:0">Saved Projects & Export</div>
+        <p class="muted" style="font-size:13.5px">Back up your local workspace data.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" onclick="exportData()">📦 Export Project Data</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section id="v-chat" class="view hidden" style="padding:0;display:flex;flex-direction:column">
+      <div id="chatView">
+        <div id="msgs"><div class="msgwrap" id="msgwrap"></div></div>
+        <div class="composer">
+          <div class="cbox">
+            <div id="chatAttach" class="attach hidden"></div>
+            <textarea id="chatInput" rows="1" placeholder="Message Najam AI…" oninput="autoGrow(this)" onkeydown="chatKey(event)"></textarea>
+            <div class="crow">
+              <button class="iconbtn" title="Attach image or file" onclick="document.getElementById('chatFile').click()">＋</button>
+              <input type="file" id="chatFile" class="hidden" accept="image/*,.txt,.md,.json,.csv,.js,.ts,.py,.html,.css" onchange="pickChatFile(this)">
+              <button class="iconbtn" id="micBtn" title="Voice input" onclick="toggleMic()">🎙</button>
+              <select id="langSel" class="inp" style="width:auto;padding:8px 10px;font-size:13px" onchange="setLang(this.value)"></select>
+              <div class="sp"></div>
+              <button class="iconbtn hidden" id="stopBtn" title="Stop generating" onclick="stopGen()">■</button>
+              <button class="send" id="sendBtn" onclick="sendChat()">➤</button>
+            </div>
+          </div>
+          <div class="muted" style="max-width:840px;margin:8px auto 0;font-size:11.5px;text-align:center">Responses come from a live AI backend. Verify important information.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMAGE STUDIO -->
+    <section id="v-image" class="view hidden">
+      <div class="grid g2">
+        <div class="card">
+          <div class="sec-title" style="margin-top:0">Prompt</div>
+          <div id="imgAttach" class="attach hidden"></div>
+          <div id="refDrop" class="refdrop">
+            <div style="display:flex;gap:8px;align-items:flex-start">
+            <button class="iconbtn" style="border:1px solid var(--line);flex:none" title="Add reference images (max 6)" onclick="openRefPicker()">＋</button>
+            <input type="file" id="imgFile" class="hidden" accept="image/*" multiple onchange="pickRef(this)">
+            <textarea id="imgPrompt" class="inp" rows="4" placeholder="Create an image of…"></textarea>
+            </div>
+            <p class="muted" style="font-size:11.5px;margin:8px 0 0">Drag & drop images here, or click ＋ (max 6).</p>
+          </div>
+          <div class="sec-title">Aspect Ratio</div>
+          <div class="ratios" id="ratios">
+            <button class="on" data-r="square" onclick="setRatio('square')">Square</button>
+            <button data-r="portrait" onclick="setRatio('portrait')">Portrait</button>
+            <button data-r="landscape" onclick="setRatio('landscape')">Landscape</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+            <button class="btn primary" id="genBtn" onclick="genImage()">✨ Generate Image</button>
+            <button class="btn" onclick="genImage(true)">↻ Regenerate</button>
+          </div>
+          <p class="muted" style="font-size:12px;margin-top:12px">Up to 6 reference images are sent to an image-to-image capable model. Identity preservation is best-effort and not guaranteed.</p>
+        </div>
+        <div class="card">
+          <div class="sec-title" style="margin-top:0">Result</div>
+          <div class="imgprev" id="imgPrev"><div class="empty"><div class="big">🖼</div>No image yet</div></div>
+          <div id="imgActions" class="hidden" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn" onclick="downloadImage()">⬇ Download</button>
+          </div>
+          <div id="imgErr" class="errbox hidden" style="margin-top:12px"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <div class="sec-title" style="margin-top:0">Image History</div>
+        <div class="thumbs" id="imgHistory"></div>
+      </div>
+    </section>
+
+    <!-- CODE -->
+    <section id="v-code" class="view hidden">
+      <div class="card" style="margin-bottom:14px">
+        <div class="sec-title" style="margin-top:0">Code Assistant</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <select id="codeLang" class="inp" style="width:auto">
+            <option>HTML</option><option>CSS</option><option>JavaScript</option><option>TypeScript</option>
+            <option>Python</option><option>JSON</option><option>SQL</option><option>Other</option>
+          </select>
+          <select id="codeMode" class="inp" style="width:auto">
+            <option value="write">Write code</option><option value="explain">Explain code</option>
+            <option value="fix">Fix error</option><option value="optimize">Optimize / refactor</option>
+          </select>
+        </div>
+        <textarea id="codeInput" class="inp" rows="5" placeholder="Create a responsive HTML landing page with a sticky navbar…"></textarea>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn primary" id="codeBtn" onclick="runCode()">⚡ Generate</button>
+          <button class="btn" onclick="runCode(true)">↻ Regenerate</button>
+          <button class="btn" onclick="downloadCode()">⬇ Download Code</button>
+        </div>
+      </div>
+      <div class="card"><div class="md" id="codeOut"><div class="empty"><div class="big">⌨️</div>Your generated code will appear here with copy &amp; download.</div></div></div>
+    </section>
+
+    <!-- FILES -->
+    <section id="v-files" class="view hidden">
+      <div class="card">
+        <div class="sec-title" style="margin-top:0">File Chat</div>
+        <p class="muted" style="font-size:13.5px">Upload a text-based file (txt, md, json, csv, code) up to 2 MB, or an image up to 5 MB. Content is sent to the AI backend and genuinely analysed there.</p>
+        <button class="btn" onclick="document.getElementById('fileInput').click()">📎 Choose file</button>
+        <input type="file" id="fileInput" class="hidden" onchange="pickDoc(this)">
+        <div id="fileInfo" class="hidden" style="margin-top:12px"></div>
+        <div id="fileErr" class="errbox hidden" style="margin-top:12px"></div>
+        <textarea id="fileQ" class="inp" rows="3" placeholder="Ask something about this file…" style="margin-top:12px"></textarea>
+        <button class="btn primary" id="fileBtn" style="margin-top:10px" onclick="askFile()">Analyse with AI</button>
+      </div>
+      <div class="card" style="margin-top:14px"><div class="md" id="fileOut"><div class="empty"><div class="big">📄</div>No analysis yet</div></div></div>
+    </section>
+
+    <!-- LIVE VOICE -->
+    <section id="v-voice" class="view hidden">
+      <div class="card" style="max-width:720px;margin:0 auto">
+        <div class="sec-title" style="margin-top:0">Gemini Live Voice</div>
+        <p class="muted" style="font-size:13px;margin-top:0">Talk naturally — Najam AI listens, thinks with the live AI backend and answers out loud in your selected language.</p>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0">
+          <button id="liveOrb" class="live-orb" onclick="toggleLive()" title="Start / stop live voice">🎙</button>
+          <div id="liveState" class="muted" style="font-weight:600">Idle — tap the orb to start</div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn" onclick="stopSpeaking()">⏹ Stop speaking</button>
+          <button class="btn" onclick="clearLive()">🧹 Clear transcript</button>
+          <label class="btn ghost" style="gap:6px"><input type="checkbox" id="liveAuto" checked> Continuous mode</label>
+        </div>
+        <div id="liveErr" class="errbox hidden" style="margin-top:12px"></div>
+        <div id="liveLog" style="margin-top:16px"></div>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section id="v-tools" class="view hidden">
+      <div class="card" style="margin-bottom:14px">
+        <div class="sec-title" style="margin-top:0">Quick Tools</div>
+        <div class="tool-grid" id="toolGrid"></div>
+      </div>
+      <div class="card">
+        <div id="toolTitle" class="sec-title" style="margin-top:0">Select a tool</div>
+        <textarea id="toolInput" class="inp" rows="4" placeholder="Enter your input…"></textarea>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn primary" id="toolBtn" onclick="runTool()">Run Tool</button>
+          <button class="btn" onclick="copyText(document.getElementById('toolOut').innerText)">Copy Result</button>
+        </div>
+        <div class="md" id="toolOut" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="v-settings" class="view hidden">
+      <div class="grid g2">
+        <div class="card">
+          <div class="sec-title" style="margin-top:0">Appearance</div>
+          <div class="field"><label>Theme</label>
+            <select class="inp" id="themeSel" onchange="setTheme(this.value)">
+              <option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option>
+            </select></div>
+          <div class="field"><label>AI response language</label><select class="inp" id="langSel2" onchange="setLang(this.value)"></select></div>
+          <div class="field"><label>AI model</label><select class="inp" id="modelSel" onchange="setModel(this.value)"></select></div>
+          <div class="muted" style="font-size:12px">Only providers configured on the secure backend are listed.</div>
+        </div>
+        <div class="card">
+          <div class="sec-title" style="margin-top:0">Profile</div>
+          <div class="field"><label>Name</label><input class="inp" id="pfName"></div>
+          <div class="field"><label>Email</label><input class="inp" id="pfMail" disabled></div>
+          <button class="btn primary" onclick="saveProfile()">Save Profile</button>
+          <div class="sec-title">Data</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" onclick="exportData()">📦 Export data</button>
+            <button class="btn danger" onclick="clearData()">🗑 Clear local data</button>
+            <button class="btn danger" onclick="logout()">⏻ Logout</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <div class="sec-title" style="margin-top:0">Backend Configuration</div>
+        <div class="field"><label>API_BASE_URL</label><input class="inp" id="apiBase" placeholder="https://your-backend.example.com"></div>
+        <button class="btn" onclick="saveApiBase()">Save & Test</button>
+        <p class="muted" style="font-size:12.5px;margin-top:10px">Endpoints used: <code>POST {API_BASE_URL}/api/public/chat</code> and <code>POST {API_BASE_URL}/api/public/image</code>. API keys (OPENAI_API_KEY / GEMINI_API_KEY) live only as server environment variables — never in this file.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+/* ============================================================
+   NAJAM AI STUDIO PRO — configuration
+   NEVER put OPENAI_API_KEY / GEMINI_API_KEY here.
+   Keys live only as server env vars behind these endpoints.
+   ============================================================ */
+const CONFIG = {
+  API_BASE_URL: "https://id-preview--2fdda52f-0ba4-4621-80d1-4f5b3b210fe4.lovable.app",                       // "" = same origin. e.g. "https://your-backend.com"
+  CHAT_ENDPOINT: "/api/public/chat",
+  IMAGE_ENDPOINT: "/api/public/image",
+  SPEECH_ENDPOINT: "/api/public/speech",
+  AUTH_BASE_URL: "",                      // optional: production auth backend
+  MODELS: [
+    { id: "google/gemini-3.6-flash", label: "Gemini 3.6 Flash (fast)" },
+    { id: "google/gemini-3.1-pro-preview", label: "Gemini 3.1 Pro (deep reasoning)" },
+    { id: "openai/gpt-5.4-mini", label: "GPT-5.4 Mini" },
+    { id: "openai/gpt-5.5", label: "GPT-5.5 (frontier)" }
+  ]
+};
+const LANGS = [["en","English"],["ur","اردو Urdu"],["hi","हिन्दी Hindi"],["ar","العربية Arabic"],["es","Español Spanish"],["roman_ur","Roman Urdu"]];
+const SPEECH = {en:"en-US",ur:"ur-PK",hi:"hi-IN",ar:"ar-SA",es:"es-ES",roman_ur:"ur-PK"};
+const api = p => (CONFIG.API_BASE_URL || "").replace(/\/$/,"") + p;
+
+/* ---------- storage ---------- */
+const K = { users:"najam.users", session:"najam.session", data:"najam.data" };
+const load = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
+const save = (k,v) => localStorage.setItem(k, JSON.stringify(v));
+let S = load(K.data, null) || { chats:[], activeId:null, images:[], settings:{theme:"dark",lang:"en",model:CONFIG.MODELS[0].id}, usage:{msgs:0} };
+if(!S.settings) S.settings={theme:"dark",lang:"en",model:CONFIG.MODELS[0].id};
+const persist = () => save(K.data, S);
+let user = load(K.session, null);
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){ const t=document.createElement("div"); t.className="toast"; t.textContent=m; document.body.appendChild(t); setTimeout(()=>t.remove(),2200); }
+async function sha256(txt){ const b=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+function copyText(t){ navigator.clipboard.writeText(t).then(()=>toast("Copied")).catch(()=>toast("Copy failed")); }
+function dl(name, blob){ const u=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),1500); }
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* ---------- markdown + highlighting ---------- */
+function hl(code, lang){
+  let s = esc(code);
+  const L = (lang||"").toLowerCase();
+  const kw = /\b(const|let|var|function|return|if|else|for|while|class|new|import|from|export|await|async|try|catch|def|elif|print|self|None|True|False|null|undefined|true|false|public|private|int|str|float|switch|case|break|continue|this|typeof|in|of|not|and|or)\b/g;
+  const store=[]; const keep = m => { store.push(m); return "\u0000"+(store.length-1)+"\u0000"; };
+  s = s.replace(/(&quot;|&#39;|`)(?:\\.|(?!\1)[\s\S])*?\1/g, m=>keep('<span class="tk-s">'+m+'</span>'));
+  s = s.replace(/(\/\/[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/)/g, m=>keep('<span class="tk-c">'+m+'</span>'));
+  s = s.replace(kw,'<span class="tk-k">$1</span>');
+  s = s.replace(/\b(\d+(\.\d+)?)\b/g,'<span class="tk-n">$1</span>');
+  if(L==="html"||L==="xml") s = s.replace(/(&lt;\/?[\w-]+)/g,'<span class="tk-f">$1</span>');
+  s = s.replace(/\u0000(\d+)\u0000/g,(_,i)=>store[i]);
+  return s;
+}
+function md(src){
+  const blocks=[]; let t = String(src||"").replace(/\r/g,"");
+  t = t.replace(/```(\w+)?\n?([\s\S]*?)```/g,(_,lang,code)=>{
+    const id="c"+uid(); blocks.push({id,code,lang:lang||"code"});
+    return "\u0001"+ (blocks.length-1) + "\u0001";
+  });
+  t = esc(t);
+  t = t.replace(/^\|(.+|\s*)\|\s*\n\|[ :|-]+\|\s*\n((?:\|.*\|\s*\n?)*)/gm,(m,head,rows)=>{
+    const th = head.split("|").map(c=>"<th>"+c.trim()+"</th>").join("");
+    const tr = rows.trim().split("\n").filter(Boolean).map(r=>"<tr>"+r.replace(/^\||\|$/g,"").split("|").map(c=>"<td>"+c.trim()+"</td>").join("")+"</tr>").join("");
+    return "<table><thead><tr>"+th+"</tr></thead><tbody>"+tr+"</tbody></table>";
+  });
+  t = t.replace(/^###### (.*)$/gm,"<h6>$1</h6>").replace(/^##### (.*)$/gm,"<h5>$1</h5>")
+       .replace(/^#### (.*)$/gm,"<h4>$1</h4>").replace(/^### (.*)$/gm,"<h3>$1</h3>")
+       .replace(/^## (.*)$/gm,"<h2>$1</h2>").replace(/^# (.*)$/gm,"<h1>$1</h1>");
+  t = t.replace(/^&gt; (.*)$/gm,"<blockquote>$1</blockquote>");
+  t = t.replace(/^(?:---|\*\*\*)$/gm,"<hr>");
+  t = t.replace(/`([^`\n]+)`/g,"<code>$1</code>");
+  t = t.replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>");
+  t = t.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  t = t.replace(/^(\s*)[-*+] (.*)$/gm,"$1<li>$2</li>").replace(/^(\s*)\d+\. (.*)$/gm,"$1<li>$2</li>");
+  t = t.replace(/(<li>[\s\S]*?<\/li>)(?!\s*<li>)/g, m=>"<ul>"+m+"</ul>");
+  t = t.split(/\n{2,}/).map(p=>{
+    const s=p.trim(); if(!s) return "";
+    if(/^<(h\d|ul|ol|table|blockquote|hr|pre|div)/.test(s)) return s;
+    if(/^\u0001\d+\u0001$/.test(s)) return s;
+    return "<p>"+s.replace(/\n/g,"<br>")+"</p>";
+  }).join("\n");
+  t = t.replace(/\u0001(\d+)\u0001/g,(_,i)=>{
+    const b=blocks[i];
+    return '<div class="codewrap"><div class="codebar">'+esc(b.lang)+'<span class="sp"></span>'+
+      '<button class="btn sm" onclick="copyCode(this)">Copy</button>'+
+      '<button class="btn sm" onclick="dlCode(this,\''+esc(b.lang)+'\')">Download</button></div>'+
+      '<pre data-raw="'+esc(b.code)+'"><code>'+hl(b.code,b.lang)+'</code></pre></div>';
+  });
+  return t;
+}
+function copyCode(btn){ copyText(btn.closest(".codewrap").querySelector("pre").dataset.raw); }
+function dlCode(btn,lang){
+  const ext={html:"html",css:"css",javascript:"js",js:"js",typescript:"ts",python:"py",json:"json",sql:"sql",bash:"sh"}[String(lang).toLowerCase()]||"txt";
+  dl("najam-code."+ext, new Blob([btn.closest(".codewrap").querySelector("pre").dataset.raw],{type:"text/plain"}));
+}
+
+/* ---------- auth ---------- */
+function authTab(t){
+  $("formSignin").classList.toggle("hidden", t!=="signin");
+  $("formSignup").classList.toggle("hidden", t!=="signup");
+  $("formForgot").classList.add("hidden");
+  $("tabSignin").classList.toggle("on", t==="signin");
+  $("tabSignup").classList.toggle("on", t==="signup");
+}
+function showForgot(){ $("formSignin").classList.add("hidden"); $("formSignup").classList.add("hidden"); $("formForgot").classList.remove("hidden"); }
+function doForgot(){
+  const e=$("fpEmail").value.trim();
+  $("fpMsg").innerHTML = e ? "Demo mode: password reset requires the production auth backend (<code>AUTH_BASE_URL</code>). No email was sent." : "Enter your email first.";
+}
+function err(id,m){ const el=$(id); el.textContent=m; el.classList.remove("hidden"); }
+async function doSignUp(e){
+  e.preventDefault(); $("suErr").classList.add("hidden");
+  const name=$("suName").value.trim(), mail=$("suEmail").value.trim().toLowerCase(), pass=$("suPass").value;
+  const users=load(K.users,{});
+  if(users[mail]) return err("suErr","An account with this email already exists."), false;
+  users[mail]={name,email:mail,hash:await sha256(mail+":"+pass),created:Date.now()};
+  save(K.users,users); startSession(users[mail]); return false;
+}
+async function doSignIn(e){
+  e.preventDefault(); $("siErr").classList.add("hidden");
+  const mail=$("siEmail").value.trim().toLowerCase(), pass=$("siPass").value;
+  const u=load(K.users,{})[mail];
+  if(!u || u.hash !== await sha256(mail+":"+pass)) return err("siErr","Authentication failed: incorrect email or password."), false;
+  startSession(u); return false;
+}
+function startSession(u){ user={name:u.name,email:u.email}; save(K.session,user); enterApp(); }
+function logout(){ localStorage.removeItem(K.session); user=null; $("app").classList.add("hidden"); $("auth").classList.remove("hidden"); authTab("signin"); toast("Signed out"); }
+
+/* ---------- app shell ---------- */
+function enterApp(){
+  $("auth").classList.add("hidden"); $("app").classList.remove("hidden");
+  $("uName").textContent=user.name; $("uMail").textContent=user.email;
+  $("avatar").textContent=(user.name||"N")[0].toUpperCase();
+  $("pfName").value=user.name; $("pfMail").value=user.email;
+  $("welcome").textContent="Welcome back, "+user.name.split(" ")[0]+" 👋";
+  $("apiBase").value=CONFIG.API_BASE_URL;
+  applyTheme(); renderLangs(); renderModels(); renderChatList(); renderDash(); renderImgHistory(); renderTools(); renderLive();
+  go("dashboard"); pingBackend();
+}
+function go(v){
+  ["dashboard","chat","image","voice","code","files","tools","settings"].forEach(x=>$("v-"+x).classList.toggle("hidden",x!==v));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
+  $("title").textContent={dashboard:"Dashboard",chat:"AI Chat",image:"Image Studio",voice:"Live Voice",code:"Code Assistant",files:"File Chat",tools:"Quick Tools",settings:"Settings"}[v];
+  if(v==="dashboard") renderDash();
+  if(v==="chat" && !S.activeId) newChat(true);
+  if(v!=="voice") stopLive();
+  toggleSidebar(false);
+}
+function toggleSidebar(open){ $("sidebar").classList.toggle("open",open); $("backdrop").classList.toggle("on",open); }
+
+/* ---------- theme / lang / model ---------- */
+function applyTheme(){
+  const t=S.settings.theme;
+  const eff = t==="system" ? (matchMedia("(prefers-color-scheme: light)").matches?"light":"dark") : t;
+  document.documentElement.dataset.theme=eff; $("themeSel").value=t;
+}
+function setTheme(t){ S.settings.theme=t; persist(); applyTheme(); }
+function cycleTheme(){ setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"); }
+function renderLangs(){
+  const opt=LANGS.map(([v,l])=>'<option value="'+v+'">'+l+"</option>").join("");
+  $("langSel").innerHTML=opt; $("langSel2").innerHTML=opt;
+  $("langSel").value=S.settings.lang; $("langSel2").value=S.settings.lang;
+  $("langPill").textContent=S.settings.lang.toUpperCase().replace("_"," ");
+}
+function setLang(v){ S.settings.lang=v; persist(); renderLangs(); toast("AI will reply in "+LANGS.find(l=>l[0]===v)[1]); }
+function renderModels(){
+  $("modelSel").innerHTML=CONFIG.MODELS.map(m=>'<option value="'+m.id+'">'+m.label+"</option>").join("");
+  $("modelSel").value=S.settings.model||CONFIG.MODELS[0].id;
+}
+function setModel(v){ S.settings.model=v; persist(); toast("Model updated"); }
+function saveProfile(){ const n=$("pfName").value.trim(); if(!n) return toast("Name required");
+  user.name=n; save(K.session,user); const us=load(K.users,{}); if(us[user.email]){us[user.email].name=n; save(K.users,us);}
+  $("uName").textContent=n; $("avatar").textContent=n[0].toUpperCase(); toast("Profile saved"); }
+function saveApiBase(){ CONFIG.API_BASE_URL=$("apiBase").value.trim(); localStorage.setItem("najam.api",CONFIG.API_BASE_URL); pingBackend(); toast("Saved"); }
+async function pingBackend(){
+  const el=$("beState"); el.textContent="checking…";
+  try{
+    const r=await fetch(api(CONFIG.CHAT_ENDPOINT),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:"ping"}],language:S.settings.lang})});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok && d.content){ el.innerHTML='<span style="color:var(--acc)">connected ✓</span>'; }
+    else{
+      const why = r.status===402 ? "AI credits exhausted — add credits to the AI workspace"
+        : r.status===429 ? "rate limited — try again shortly"
+        : r.status===503 ? "AI key not configured on the server"
+        : (d.error||("HTTP "+r.status));
+      el.innerHTML='<span style="color:var(--danger)">unavailable ('+r.status+')</span><br><span class="muted" style="font-size:11.5px">'+esc(why)+'</span>';
+    }
+  }catch{ el.innerHTML='<span style="color:var(--danger)">not reachable</span>'; }
+}
+
+/* ---------- backend calls ---------- */
+let ctrl=null;
+async function askAI(messages,{signal}={}){
+  const res = await fetch(api(CONFIG.CHAT_ENDPOINT),{
+    method:"POST", headers:{"content-type":"application/json"}, signal,
+    body:JSON.stringify({messages, language:S.settings.lang, model:S.settings.model})
+  }).catch(e=>{ if(e.name==="AbortError") throw e; throw new Error("Network error: cannot reach the AI backend."); });
+  let data={}; try{ data=await res.json(); }catch{}
+  if(!res.ok){
+    if(res.status===503) throw new Error("AI service is currently unavailable. Please configure the AI backend.");
+    if(res.status===401||res.status===403) throw new Error("Invalid API key on the server. Check your backend environment variables.");
+    throw new Error(data.error || "AI backend error ("+res.status+").");
+  }
+  return data.content;
+}
+
+/* ---------- chat ---------- */
+function activeChat(){ return S.chats.find(c=>c.id===S.activeId); }
+function newChat(silent){
+  const c={id:uid(),title:"New chat",created:Date.now(),updated:Date.now(),messages:[]};
+  S.chats.unshift(c); S.activeId=c.id; persist(); renderChatList(); renderMsgs();
+  if(!silent) go("chat"); setTimeout(()=>$("chatInput")&&$("chatInput").focus(),80);
+}
+function openChat(id){ S.activeId=id; persist(); renderChatList(); renderMsgs(); go("chat"); }
+function renameChat(id,e){ e&&e.stopPropagation(); const c=S.chats.find(x=>x.id===id); const n=prompt("Rename chat",c.title); if(n&&n.trim()){c.title=n.trim();c.updated=Date.now();persist();renderChatList();renderDash();} }
+function deleteChat(id,e){ e&&e.stopPropagation(); if(!confirm("Delete this chat?"))return;
+  S.chats=S.chats.filter(c=>c.id!==id); if(S.activeId===id) S.activeId=S.chats[0]?.id||null; persist(); renderChatList(); renderMsgs(); renderDash(); }
+function clearConversation(){ const c=activeChat(); if(!c)return; if(!confirm("Clear all messages in this chat?"))return; c.messages=[]; persist(); renderMsgs(); }
+function renderChatList(){
+  const q=($("chatSearch").value||"").toLowerCase();
+  const list=S.chats.filter(c=>!q||c.title.toLowerCase().includes(q)||c.messages.some(m=>m.content.toLowerCase().includes(q)));
+  $("chatList").innerHTML = list.length? list.map(c=>
+    '<div class="chat-item '+(c.id===S.activeId?"on":"")+'" onclick="openChat(\''+c.id+'\')"><span>'+esc(c.title)+'</span>'+
+    '<button class="ico" onclick="renameChat(\''+c.id+'\',event)" title="Rename">✎</button>'+
+    '<button class="ico" onclick="deleteChat(\''+c.id+'\',event)" title="Delete">🗑</button></div>').join("")
+    : '<div class="muted" style="font-size:12.5px;padding:8px">No chats yet</div>';
+}
+let attached=null;
+function pickChatFile(inp){
+  const f=inp.files[0]; if(!f) return; inp.value="";
+  if(f.type.startsWith("image/")){
+    if(f.size>5*1024*1024) return toast("Image too large (max 5 MB)");
+    const r=new FileReader(); r.onload=()=>{ attached={kind:"image",name:f.name,data:r.result}; showAttach(); }; r.readAsDataURL(f);
+  } else {
+    if(f.size>2*1024*1024) return toast("File too large (max 2 MB)");
+    const r=new FileReader(); r.onload=()=>{ attached={kind:"text",name:f.name,data:String(r.result).slice(0,20000)}; showAttach(); }; r.readAsText(f);
+  }
+}
+function showAttach(){
+  const b=$("chatAttach");
+  if(!attached){ b.classList.add("hidden"); b.innerHTML=""; return; }
+  b.classList.remove("hidden");
+  b.innerHTML = (attached.kind==="image"? '<img src="'+attached.data+'" alt="attachment preview">':'<div style="font-size:20px">📄</div>')+
+    '<div style="min-width:0"><div style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(attached.name)+'</div><div class="muted" style="font-size:11.5px">'+attached.kind+'</div></div>'+
+    '<button class="x" onclick="attached=null;showAttach()">✕</button>';
+}
+function autoGrow(t){ t.style.height="auto"; t.style.height=Math.min(t.scrollHeight,170)+"px"; }
+function chatKey(e){ if(e.key==="Enter" && !e.shiftKey && innerWidth>900){ e.preventDefault(); sendChat(); } }
+function renderMsgs(){
+  const c=activeChat(); const w=$("msgwrap");
+  if(!c){ w.innerHTML=""; return; }
+  if(!c.messages.length){
+    w.innerHTML='<div class="empty fadein"><div class="big">◆</div><h3 style="margin:0 0 6px;color:var(--txt)">How can I help you today?</h3><p>Ask anything — replies arrive in '+esc(LANGS.find(l=>l[0]===S.settings.lang)[1])+'.</p></div>'; return;
+  }
+  w.innerHTML=c.messages.map((m,i)=>{
+    if(m.role==="user") return '<div class="msg u fadein"><div class="who">You</div><div class="body">'+
+      (m.image?'<img src="'+m.image+'" style="max-width:220px;border-radius:10px;display:block;margin-bottom:8px">':"")+
+      esc(m.content).replace(/\n/g,"<br>")+
+      '<div class="acts"><button onclick="editMsg('+i+')">✎ Edit</button><button onclick="copyText(currentText('+i+'))">⧉ Copy</button></div></div></div>';
+    return '<div class="msg a fadein"><div class="who">◆</div><div class="body"><div class="md">'+md(m.content)+'</div>'+
+      '<div class="acts"><button onclick="copyText(currentText('+i+'))">⧉ Copy</button><button onclick="regen('+i+')">↻ Regenerate</button></div></div></div>';
+  }).join("");
+  $("msgs").scrollTop=$("msgs").scrollHeight;
+}
+function currentText(i){ return activeChat().messages[i].content; }
+function editMsg(i){ const c=activeChat(); const n=prompt("Edit your message",c.messages[i].content); if(n===null)return;
+  c.messages=c.messages.slice(0,i); persist(); renderMsgs(); sendChat(n); }
+function regen(i){ const c=activeChat(); const upTo=c.messages.slice(0,i); c.messages=upTo; persist(); renderMsgs(); runTurn(); }
+function pending(html){
+  $("msgwrap").insertAdjacentHTML("beforeend",'<div class="msg a" id="pending"><div class="who">◆</div><div class="body">'+html+'</div></div>');
+  $("msgs").scrollTop=$("msgs").scrollHeight;
+}
+async function sendChat(text){
+  const c=activeChat()||(newChat(true),activeChat());
+  const input=$("chatInput");
+  const msg=(text!==undefined?text:input.value).trim();
+  if(!msg && !attached) return;
+  const m={role:"user",content:msg||"(see attachment)"};
+  if(attached){ if(attached.kind==="image") m.image=attached.data; else m.content += "\n\n--- File: "+attached.name+" ---\n"+attached.data; }
+  c.messages.push(m); attached=null; showAttach();
+  if(text===undefined){ input.value=""; autoGrow(input); }
+  if(c.title==="New chat"){ c.title=msg.slice(0,40)||"Attachment chat"; }
+  c.updated=Date.now(); S.usage.msgs++; persist(); renderChatList(); renderMsgs();
+  runTurn();
+}
+async function runTurn(){
+  const c=activeChat(); if(!c) return;
+  $("sendBtn").disabled=true; $("stopBtn").classList.remove("hidden");
+  pending('<div class="typing"><span></span><span></span><span></span></div>');
+  ctrl=new AbortController();
+  try{
+    const out=await askAI(c.messages.map(m=>({role:m.role,content:m.content,image:m.image||null})),{signal:ctrl.signal});
+    $("pending")?.remove();
+    c.messages.push({role:"assistant",content:out}); c.updated=Date.now(); persist(); renderMsgs(); renderDash();
+  }catch(e){
+    $("pending")?.remove();
+    if(e.name==="AbortError"){ toast("Generation stopped"); }
+    else { $("msgwrap").insertAdjacentHTML("beforeend",'<div class="msg a"><div class="who">◆</div><div class="body"><div class="errbox">'+esc(e.message)+'</div></div></div>'); }
+  } finally { ctrl=null; $("sendBtn").disabled=false; $("stopBtn").classList.add("hidden"); $("msgs").scrollTop=$("msgs").scrollHeight; }
+}
+function stopGen(){ ctrl&&ctrl.abort(); }
+
+/* ---------- voice ---------- */
+let rec=null;
+function toggleMic(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR) return toast("Speech recognition is not available in this browser.");
+  if(rec){ rec.stop(); return; }
+  rec=new SR(); rec.lang=SPEECH[S.settings.lang]||"en-US"; rec.interimResults=true; rec.continuous=false;
+  $("micBtn").classList.add("on"); $("micBtn").textContent="⏹"; toast("Listening…");
+  let base=$("chatInput").value;
+  rec.onresult=e=>{ let txt=""; for(const r of e.results) txt+=r[0].transcript;
+    $("chatInput").value=(base?base+" ":"")+txt; autoGrow($("chatInput")); };
+  rec.onerror=e=>toast("Voice error: "+e.error);
+  rec.onend=()=>{ rec=null; $("micBtn").classList.remove("on"); $("micBtn").textContent="🎙"; };
+  rec.start();
+}
+
+
+/* ---------- gemini live voice ---------- */
+let liveOn=false, liveRec=null, liveBusy=false, liveAudio=null, liveTurns=[];
+function liveStatus(t,cls){ const s=$("liveState"); if(s) s.textContent=t;
+  const o=$("liveOrb"); if(o){ o.classList.remove("listening","speaking","thinking"); if(cls) o.classList.add(cls); } }
+function liveError(m){ const e=$("liveErr"); if(!e) return; if(!m){ e.classList.add("hidden"); return; } e.textContent=m; e.classList.remove("hidden"); }
+function renderLive(){
+  const l=$("liveLog"); if(!l) return;
+  l.innerHTML = liveTurns.length
+    ? liveTurns.map(t=>'<div class="live-turn"><b>'+(t.role==="user"?"You":"Najam AI")+'</b>'+esc(t.text)+'</div>').join("")
+    : '<div class="empty"><div class="big">🗣</div>No conversation yet</div>';
+  l.scrollTop=l.scrollHeight;
+}
+function clearLive(){ liveTurns=[]; renderLive(); liveError(""); }
+function toggleLive(){ liveOn?stopLive():startLive(); }
+function startLive(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ liveError("Live voice needs a browser with speech recognition (Chrome, Edge or Safari)."); return; }
+  liveOn=true; liveError(""); listenLive();
+}
+function stopLive(){
+  liveOn=false;
+  try{ liveRec&&liveRec.stop(); }catch{}
+  liveRec=null; stopSpeaking(); liveStatus("Idle — tap the orb to start","");
+}
+function listenLive(){
+  if(!liveOn||liveBusy) return;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  try{ liveRec=new SR(); }catch{ liveError("Could not start the microphone."); liveOn=false; return; }
+  liveRec.lang=SPEECH[S.settings.lang]||"en-US"; liveRec.interimResults=true; liveRec.continuous=false;
+  let final="";
+  liveRec.onresult=e=>{ let txt=""; for(const r of e.results) txt+=r[0].transcript;
+    final=txt; liveStatus("Listening… "+txt.slice(-60),"listening"); };
+  liveRec.onerror=e=>{ if(e.error==="not-allowed") { liveError("Microphone permission denied."); liveOn=false; }
+    else if(e.error!=="no-speech" && e.error!=="aborted") liveError("Voice error: "+e.error); };
+  liveRec.onend=()=>{ liveRec=null;
+    const t=final.trim();
+    if(!liveOn) return;
+    if(t) liveTurn(t); else listenLive();
+  };
+  liveStatus("Listening…","listening"); liveRec.start();
+}
+async function liveTurn(text){
+  liveBusy=true; liveTurns.push({role:"user",text}); renderLive();
+  liveStatus("Thinking…","thinking"); liveError("");
+  try{
+    const r=await fetch(api(CONFIG.CHAT_ENDPOINT),{method:"POST",headers:{"content-type":"application/json"},
+      body:JSON.stringify({
+        messages: liveTurns.slice(-12).map(t=>({role:t.role==="user"?"user":"assistant",content:t.text})),
+        language:S.settings.lang, model:S.settings.model,
+        system:"This is a spoken live voice conversation. Reply in short, natural spoken sentences. No markdown, no lists, no code blocks, no emojis."
+      })});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.content) throw new Error(d.error||"The AI backend returned no answer.");
+    const reply=String(d.content).replace(/[*_`#>]/g,"").trim();
+    liveTurns.push({role:"assistant",text:reply}); renderLive();
+    await speakLive(reply);
+  }catch(e){ liveError(e.message); }
+  finally{
+    liveBusy=false;
+    if(liveOn && $("liveAuto") && $("liveAuto").checked) listenLive();
+    else if(liveOn) liveStatus("Tap the orb to speak again","");
+  }
+}
+function stopSpeaking(){ if(liveAudio){ try{liveAudio.pause();}catch{} liveAudio=null; } window.speechSynthesis&&speechSynthesis.cancel(); }
+async function speakLive(text){
+  liveStatus("Speaking…","speaking");
+  try{
+    const r=await fetch(api(CONFIG.SPEECH_ENDPOINT),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.audio) throw new Error(d.error||"Voice backend returned no audio.");
+    await new Promise(res=>{
+      stopSpeaking(); liveAudio=new Audio(d.audio);
+      liveAudio.onended=liveAudio.onerror=()=>res();
+      liveAudio.play().catch(()=>res());
+    });
+  }catch(e){
+    liveError(e.message+" Falling back to the built-in browser voice.");
+    await new Promise(res=>{
+      if(!window.speechSynthesis) return res();
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang=SPEECH[S.settings.lang]||"en-US"; u.onend=u.onerror=()=>res();
+      speechSynthesis.speak(u);
+    });
+  }
+}
+
+/* ---------- image studio ---------- */
+let ratio="square", refImgs=[], lastImage=null;
+const MAX_REFS=6;
+function setRatio(r){ ratio=r; document.querySelectorAll("#ratios button").forEach(b=>b.classList.toggle("on",b.dataset.r===r)); }
+function openRefPicker(){
+  if(refImgs.length>=MAX_REFS) return toast("Maximum 6 images allowed.");
+  $("imgFile").click();
+}
+function pickRef(inp){
+  const files=Array.from(inp.files||[]); inp.value="";
+  addRefFiles(files);
+}
+function addRefFiles(files){
+  files=Array.from(files||[]).filter(f=>f&&(f.type||"").startsWith("image/"));
+  if(!files.length) return toast("Unsupported file — images only.");
+  if(refImgs.length>=MAX_REFS) return toast("Maximum 6 images allowed.");
+  let hitLimit=false;
+  files.forEach(f=>{
+    if(refImgs.length>=MAX_REFS){ hitLimit=true; return; }
+    if(f.size>5*1024*1024) return toast("Image too large (max 5 MB): "+f.name);
+    refImgs.push({name:f.name,data:null,pending:true});
+    const slot=refImgs[refImgs.length-1];
+    const r=new FileReader();
+    r.onload=()=>{ slot.data=r.result; slot.pending=false; showRef(); };
+    r.onerror=()=>{ refImgs=refImgs.filter(x=>x!==slot); showRef(); toast("Could not read "+f.name); };
+    r.readAsDataURL(f);
+  });
+  if(hitLimit) toast("Maximum 6 images allowed.");
+  showRef();
+}
+function initRefDrop(){
+  const z=$("refDrop"); if(!z||z.dataset.dnd) return; z.dataset.dnd="1";
+  const on=e=>{e.preventDefault();e.stopPropagation();z.classList.add("dragover");};
+  const off=e=>{e.preventDefault();e.stopPropagation();z.classList.remove("dragover");};
+  ["dragenter","dragover"].forEach(t=>z.addEventListener(t,on));
+  ["dragleave","dragend"].forEach(t=>z.addEventListener(t,off));
+  z.addEventListener("drop",e=>{
+    off(e);
+    const dt=e.dataTransfer; if(!dt) return;
+    const files=dt.files&&dt.files.length?Array.from(dt.files)
+      :Array.from(dt.items||[]).filter(i=>i.kind==="file").map(i=>i.getAsFile()).filter(Boolean);
+    addRefFiles(files);
+  });
+  ["dragover","drop"].forEach(t=>window.addEventListener(t,e=>{ if(!z.contains(e.target)) e.preventDefault(); }));
+}
+document.addEventListener("DOMContentLoaded",initRefDrop); initRefDrop();
+function removeRef(i){ refImgs.splice(i,1); showRef(); }
+function showRef(){
+  const b=$("imgAttach");
+  if(!refImgs.length){ b.classList.add("hidden"); b.innerHTML=""; return; }
+  b.classList.remove("hidden");
+  b.style.flexWrap="wrap";
+  b.innerHTML='<div class="muted" style="width:100%;font-size:11.5px">Reference images '+refImgs.length+'/'+MAX_REFS+'</div>'+
+    refImgs.map((r,i)=>'<div style="position:relative">'+
+      (r.data?'<img src="'+r.data+'" alt="reference preview '+(i+1)+'">':'<div class="skel" style="width:44px;height:44px;border-radius:9px"></div>')+
+      '<button class="x" title="Remove '+esc(r.name)+'" onclick="removeRef('+i+')" style="position:absolute;top:-8px;right:-8px;margin:0;padding:2px 6px;background:var(--panel);border:1px solid var(--line);border-radius:99px">✕</button>'+
+    '</div>').join("");
+}
+async function genImage(){
+  const prompt=$("imgPrompt").value.trim();
+  $("imgErr").classList.add("hidden");
+  if(!prompt) return toast("Enter a prompt first");
+  $("genBtn").disabled=true;
+  $("imgPrev").innerHTML='<div style="padding:26px;width:100%"><div class="skel" style="height:170px;margin-bottom:10px"></div><div class="skel" style="width:60%"></div></div>';
+  try{
+    const refs=refImgs.filter(r=>r.data).slice(0,MAX_REFS).map(r=>r.data);
+    const res=await fetch(api(CONFIG.IMAGE_ENDPOINT),{method:"POST",headers:{"content-type":"application/json"},
+      body:JSON.stringify({prompt,aspect:ratio,reference:refs[0]||null,references:refs})});
+    let data={}; try{ data=await res.json(); }catch{}
+    if(res.status===503) throw new Error("Image generation is currently unavailable. Please configure the image backend.");
+    if(!res.ok||!data.image) throw new Error(data.error||"Image generation failed ("+res.status+").");
+    lastImage=data.image;
+    $("imgPrev").innerHTML='<img src="'+data.image+'" alt="Generated image">';
+    $("imgActions").classList.remove("hidden");
+    S.images.unshift({id:uid(),prompt,url:data.image,at:Date.now()}); S.images=S.images.slice(0,12); persist(); renderImgHistory(); renderDash();
+  }catch(e){
+    $("imgPrev").innerHTML='<div class="empty"><div class="big">⚠️</div>No image generated</div>';
+    $("imgErr").textContent=e.message; $("imgErr").classList.remove("hidden");
+  } finally { $("genBtn").disabled=false; }
+}
+function downloadImage(){ if(!lastImage) return; fetch(lastImage).then(r=>r.blob()).then(b=>dl("najam-ai-image.png",b)).catch(()=>toast("Download failed")); }
+function renderImgHistory(){
+  $("imgHistory").innerHTML = S.images.length ? S.images.map(i=>'<img src="'+i.url+'" title="'+esc(i.prompt)+'" alt="'+esc(i.prompt)+'" onclick="lastImage=\''+i.url+'\';document.getElementById(\'imgPrev\').innerHTML=\'<img src=&quot;'+i.url+'&quot;>\';document.getElementById(\'imgActions\').classList.remove(\'hidden\')">').join("")
+    : '<div class="muted" style="font-size:13px">No images generated yet.</div>';
+}
+
+/* ---------- code assistant ---------- */
+let lastCodePrompt="";
+async function runCode(again){
+  const q=$("codeInput").value.trim()||lastCodePrompt;
+  if(!q) return toast("Describe what you need");
+  lastCodePrompt=q;
+  const lang=$("codeLang").value, mode=$("codeMode").value;
+  const map={write:"Write complete, production-ready",explain:"Explain in detail",fix:"Find and fix the bug in",optimize:"Optimize and refactor"};
+  $("codeBtn").disabled=true;
+  $("codeOut").innerHTML='<div class="skel" style="height:14px;margin-bottom:8px"></div><div class="skel" style="height:14px;width:80%;margin-bottom:8px"></div><div class="skel" style="height:120px"></div>';
+  try{
+    const out=await askAI([{role:"user",content:map[mode]+" "+lang+" code. Always return full fenced code blocks with the language tag.\n\n"+q}]);
+    $("codeOut").innerHTML=md(out);
+  }catch(e){ $("codeOut").innerHTML='<div class="errbox">'+esc(e.message)+'</div>'; }
+  finally{ $("codeBtn").disabled=false; }
+}
+function downloadCode(){
+  const pre=$("codeOut").querySelector("pre");
+  if(!pre) return toast("Generate code first");
+  const ext={HTML:"html",CSS:"css",JavaScript:"js",TypeScript:"ts",Python:"py",JSON:"json",SQL:"sql",Other:"txt"}[$("codeLang").value]||"txt";
+  dl("najam-code."+ext,new Blob([pre.dataset.raw],{type:"text/plain"}));
+}
+
+/* ---------- file chat ---------- */
+let docFile=null;
+function fmtSize(b){ return b<1024?b+" B":b<1048576?(b/1024).toFixed(1)+" KB":(b/1048576).toFixed(2)+" MB"; }
+function pickDoc(inp){
+  const f=inp.files[0]; if(!f) return; inp.value=""; $("fileErr").classList.add("hidden");
+  const okText=/\.(txt|md|json|csv|js|ts|py|html|css|xml|yml|yaml|log)$/i.test(f.name);
+  const isImg=f.type.startsWith("image/");
+  if(!okText && !isImg){ $("fileErr").textContent="Unsupported file type. Allowed: images and text-based files (txt, md, json, csv, code)."; $("fileErr").classList.remove("hidden"); return; }
+  if(f.size > (isImg?5:2)*1024*1024){ $("fileErr").textContent="File too large. Limit: "+(isImg?"5 MB for images":"2 MB for text files")+"."; $("fileErr").classList.remove("hidden"); return; }
+  const r=new FileReader();
+  r.onload=()=>{ docFile={name:f.name,type:f.type||"text",size:f.size,kind:isImg?"image":"text",data:r.result};
+    $("fileInfo").classList.remove("hidden");
+    $("fileInfo").innerHTML='<div class="attach">'+(isImg?'<img src="'+r.result+'" alt="file preview">':'<div style="font-size:20px">📄</div>')+
+      '<div style="min-width:0"><div style="font-size:13.5px">'+esc(f.name)+'</div><div class="muted" style="font-size:11.5px">'+esc(f.type||"text")+" · "+fmtSize(f.size)+'</div></div>'+
+      '<button class="x" onclick="docFile=null;document.getElementById(\'fileInfo\').classList.add(\'hidden\')">✕</button></div>'; };
+  isImg ? r.readAsDataURL(f) : r.readAsText(f);
+}
+async function askFile(){
+  if(!docFile) return toast("Choose a file first");
+  const q=$("fileQ").value.trim()||"Summarise this file and highlight the key points.";
+  $("fileBtn").disabled=true; $("fileOut").innerHTML='<div class="skel" style="height:14px;margin-bottom:8px"></div><div class="skel" style="height:14px;width:70%"></div>';
+  try{
+    const m = docFile.kind==="image"
+      ? {role:"user",content:q,image:docFile.data}
+      : {role:"user",content:q+"\n\n--- File: "+docFile.name+" ---\n"+String(docFile.data).slice(0,20000)};
+    $("fileOut").innerHTML=md(await askAI([m]));
+  }catch(e){ $("fileOut").innerHTML='<div class="errbox">'+esc(e.message)+'</div>'; }
+  finally{ $("fileBtn").disabled=false; }
+}
+
+/* ---------- quick tools ---------- */
+const TOOLS=[
+  {id:"yt-title",name:"YouTube Title Generator",ph:"Video topic…",p:"Generate 10 high-CTR YouTube titles for:"},
+  {id:"yt-desc",name:"YouTube Description",ph:"Video topic…",p:"Write an SEO-optimised YouTube description with hashtags and timestamps placeholder for:"},
+  {id:"yt-ideas",name:"YouTube Ideas",ph:"Channel niche…",p:"Give 15 fresh video ideas with a one-line hook each for this niche:"},
+  {id:"email",name:"Email Generator",ph:"What is the email about?",p:"Write a professional email for:"},
+  {id:"sum",name:"Summarizer",ph:"Paste text…",p:"Summarise clearly with bullet points:"},
+  {id:"trans",name:"Translator",ph:"Text to translate…",p:"Translate this into the selected response language, keeping tone:"},
+  {id:"gram",name:"Grammar Fixer",ph:"Paste text…",p:"Fix grammar and improve clarity; show the corrected text then a bullet list of changes:"},
+  {id:"prompt",name:"Prompt Enhancer",ph:"Basic prompt…",p:"Rewrite this into a highly detailed, professional AI prompt:"},
+  {id:"calc",name:"Calculator",ph:"e.g. (12*7)+45/3",local:true},
+  {id:"json",name:"JSON Formatter",ph:"Paste JSON…",local:true},
+  {id:"fmt",name:"Code Formatter",ph:"Paste code…",p:"Reformat and clean up this code, return it in a fenced code block, then briefly note what changed:"}
+];
+let tool=null;
+function renderTools(){ $("toolGrid").innerHTML=TOOLS.map(t=>'<button class="qa" onclick="pickTool(\''+t.id+'\')"><b>'+esc(t.name)+'</b></button>').join(""); }
+function pickTool(id){ tool=TOOLS.find(t=>t.id===id); $("toolTitle").textContent=tool.name; $("toolInput").placeholder=tool.ph; $("toolOut").innerHTML=""; $("toolInput").focus(); }
+async function runTool(){
+  if(!tool) return toast("Pick a tool first");
+  const v=$("toolInput").value.trim(); if(!v) return toast("Enter some input");
+  if(tool.id==="calc"){
+    if(!/^[-+*/(). \d%]+$/.test(v)) return $("toolOut").innerHTML='<div class="errbox">Only numbers and + - * / ( ) are allowed.</div>';
+    try{ $("toolOut").innerHTML="<h2>"+esc(String(Function('"use strict";return ('+v+')')()))+"</h2>"; }
+    catch{ $("toolOut").innerHTML='<div class="errbox">Invalid expression.</div>'; }
+    return;
+  }
+  if(tool.id==="json"){
+    try{ $("toolOut").innerHTML=md("```json\n"+JSON.stringify(JSON.parse(v),null,2)+"\n```"); }
+    catch(e){ $("toolOut").innerHTML='<div class="errbox">Invalid JSON: '+esc(e.message)+'</div>'; }
+    return;
+  }
+  $("toolBtn").disabled=true; $("toolOut").innerHTML='<div class="skel" style="height:14px;margin-bottom:8px"></div><div class="skel" style="height:14px;width:70%"></div>';
+  try{ $("toolOut").innerHTML=md(await askAI([{role:"user",content:tool.p+"\n\n"+v}])); }
+  catch(e){ $("toolOut").innerHTML='<div class="errbox">'+esc(e.message)+'</div>'; }
+  finally{ $("toolBtn").disabled=false; }
+}
+
+/* ---------- dashboard ---------- */
+function renderDash(){
+  $("stMsgs").textContent=S.chats.reduce((n,c)=>n+c.messages.length,0);
+  $("stChats").textContent=S.chats.length;
+  $("stImgs").textContent=S.images.length;
+  $("dashChats").innerHTML=S.chats.slice(0,5).map(c=>'<div class="chat-item" onclick="openChat(\''+c.id+'\')"><span>'+esc(c.title)+'</span><small class="muted">'+new Date(c.updated).toLocaleDateString()+'</small></div>').join("")
+    || '<div class="empty" style="padding:18px"><div class="big">💬</div>No chats yet</div>';
+  $("dashImgs").innerHTML = S.images.length
+    ? '<div class="thumbs">'+S.images.slice(0,6).map(i=>'<img src="'+i.url+'" alt="'+esc(i.prompt)+'" onclick="go(\'image\')">').join("")+'</div>'
+    : '<div class="empty" style="padding:18px"><div class="big">🖼</div>No images yet</div>';
+}
+
+/* ---------- export / download ---------- */
+async function downloadSite(){
+  const base=(CONFIG.API_BASE_URL||location.origin).replace(/\/$/,"");
+  const bake=t=>t.replace(/API_BASE_URL:\s*"[^"]*"/, 'API_BASE_URL: '+JSON.stringify(base));
+  try{
+    const r=await fetch(location.href.split("#")[0],{cache:"no-store"});
+    if(!r.ok) throw 0;
+    const t=bake(await r.text());
+    dl("index.html",new Blob([t],{type:"text/html"}));
+    dl("NAJAM-AI-STUDIO-PRO.html",new Blob([t],{type:"text/html"}));
+  }catch{
+    dl("index.html",new Blob([bake("<!doctype html>\n"+document.documentElement.outerHTML)],{type:"text/html"}));
+  }
+  toast("Website downloaded");
+}
+function exportData(){ dl("najam-ai-studio-backup.json",new Blob([JSON.stringify({user,data:S},null,2)],{type:"application/json"})); toast("Project data exported"); }
+function clearData(){ if(!confirm("Clear all local chats, images and settings?"))return; localStorage.removeItem(K.data);
+  S={chats:[],activeId:null,images:[],settings:{theme:"dark",lang:"en",model:CONFIG.MODELS[0].id},usage:{msgs:0}}; persist();
+  renderChatList(); renderMsgs(); renderImgHistory(); renderDash(); applyTheme(); renderLangs(); toast("Local data cleared"); }
+
+/* ---------- boot ---------- */
+CONFIG.API_BASE_URL = localStorage.getItem("najam.api") || CONFIG.API_BASE_URL;
+applyTheme();
+matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{ if(S.settings.theme==="system") applyTheme(); });
+if(user) enterApp(); else authTab("signin");
+window.addEventListener("error",e=>console.warn("Najam AI:",e.message));
+</script>
+</body>
+</html>
